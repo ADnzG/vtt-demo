@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://clowq71aja7fi"]
+
+[ext_resource type="Script" path="res://dragNdrop1/scripts/platform.gd" id="1_1pksk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlom5"]
+size = Vector2(128, 128)
+
+[node name="StaticBody2D" type="StaticBody2D" groups=["dropable"]]
+script = ExtResource("1_1pksk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_vlom5")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0

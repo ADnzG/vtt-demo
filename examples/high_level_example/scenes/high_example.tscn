@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4gjgu80i7wx5"]
+
+[ext_resource type="PackedScene" uid="uid://qogrpl3471ck" path="res://high_level_example/scenes/HL_UI.tscn" id="1_6peub"]
+[ext_resource type="Script" path="res://high_level_example/scripts/highPlayer_spawner.gd" id="2_o08cr"]
+[ext_resource type="PackedScene" uid="uid://d1n3h7tenlrev" path="res://token.tscn" id="3_jrwc1"]
+
+[node name="highExample" type="Node2D"]
+position = Vector2(556, 559)
+
+[node name="HlUi" parent="." instance=ExtResource("1_6peub")]
+metadata/_edit_use_anchors_ = true
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://token.tscn")
+spawn_path = NodePath("..")
+script = ExtResource("2_o08cr")
+network_player = ExtResource("3_jrwc1")
